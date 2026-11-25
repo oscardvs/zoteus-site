@@ -5,9 +5,9 @@ import { DemoVideo } from '@/components/demo-video';
 import { JsonLd } from '@/components/json-ld';
 import { SiteFooter } from '@/components/site-footer';
 import { ConnectionOptions } from '@/components/connection-options';
-import { demoVideoLd, siteDescription, softwareApplicationLd } from '@/lib/seo';
+import { demoVideoLd, faqPageLd, hostedFrom, organizationLd, siteDescription, softwareApplicationLd, websiteLd } from '@/lib/seo';
 import { DEMO_VIDEO_DESCRIPTION } from '@/lib/shared';
-import { plans, repoUrl, selfHostedPlan, supportEmail } from '@/lib/shared';
+import { planById, plans, repoUrl, selfHostedPlan, supportEmail } from '@/lib/shared';
 
 /* Title and description are inherited from the root layout; the home page only pins its canonical. */
 export const metadata: Metadata = {
@@ -74,12 +74,56 @@ const LIMITS = [
   'The model can misread a paper. Open the page.',
 ];
 
+const individual = planById('individual');
+
+/**
+ * The questions people ask before they connect, answered on the page. The FAQPage markup is
+ * built from this same array, so it can never say something the page does not. `link`
+ * shows on the page only.
+ */
+const QUESTIONS: { q: string; a: string; link?: { label: string; href: string } }[] = [
+  {
+    q: 'What is a Zotero MCP server?',
+    a: 'MCP (Model Context Protocol) is the standard Claude, ChatGPT, Cursor and other AI apps use to plug into other tools. A Zotero MCP server plugs them into your Zotero library, so they can search it and read your PDFs while you chat. Zoteus is one of those, and it’s open source.',
+  },
+  {
+    q: 'Is Zoteus free?',
+    a: `Yes, if you run it on your own computer. You get every feature and you don’t need an account. It works in Claude Desktop, Claude Code, Cursor and other MCP apps. If you’d rather not install anything, or you want it in claude.ai or ChatGPT, I host it for ${individual ? `${individual.price} a year or ` : ''}${hostedFrom.replace('/month', ' a month')}. The first 14 days are free.`,
+    link: { label: 'See the plans', href: '/pricing' },
+  },
+  {
+    q: 'Does it work with ChatGPT?',
+    a: 'Yes. Install Zoteus from ChatGPT’s plugin directory and sign in with your Zotero account. ChatGPT can only reach servers on the internet, not your computer, so it goes through the hosted version, or your own server if you run one.',
+    link: { label: 'How to connect ChatGPT', href: '/docs/connect-chatgpt-to-zotero' },
+  },
+  {
+    q: 'How is Zoteus different from zotero-mcp?',
+    a: 'Both are open source. zotero-mcp is the most widely used one and is written in Python. Zoteus is built around checking what the AI tells you, so passages come back with their page numbers and you can pull up the PDF page itself. It also installs in Claude Desktop with one click, and there’s a hosted version for claude.ai and ChatGPT.',
+    link: { label: 'A closer comparison', href: '/docs/zoteus-and-zotero-mcp' },
+  },
+  {
+    q: 'Can it change my library?',
+    a: 'Only when you ask it to. It shows you a metadata change before applying it, and deleting only moves items to Zotero’s trash, so you can get them back. Other edits can’t be undone.',
+  },
+];
+
+function Plus() {
+  return (
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden>
+      <path d="M12 5v14M5 12h14" />
+    </svg>
+  );
+}
+
 const linkClass = 'text-[color:var(--accent-text)] underline underline-offset-[3px]';
 
 export default function Home() {
   return (
     <main className="flex flex-col">
+      <JsonLd data={websiteLd()} />
+      <JsonLd data={organizationLd()} />
       <JsonLd data={softwareApplicationLd(siteDescription)} />
+      <JsonLd data={faqPageLd(QUESTIONS)} />
       <JsonLd data={demoVideoLd(DEMO_VIDEO_DESCRIPTION)} />
 
       {/* Hero */}
@@ -259,6 +303,37 @@ export default function Home() {
                 or install it free
               </Link>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Questions */}
+      <section id="questions" className="z-section scroll-mt-20 border-t border-fd-border">
+        <div className="z-container z-split">
+          <div>
+            <h2 className="z-h2">Questions</h2>
+            <p className="z-small mt-3">
+              <Link href="/docs/best-zotero-mcp-servers" className={linkClass}>Zotero MCP servers compared</Link>
+            </p>
+          </div>
+          <div className="z-faq max-w-3xl divide-y divide-fd-border border-y border-fd-border">
+            {QUESTIONS.map((item) => (
+              <details key={item.q}>
+                <summary>
+                  {item.q}
+                  <Plus />
+                </summary>
+                <p className="z-body max-w-2xl pb-5 text-[0.9375rem]">
+                  {item.a}
+                  {item.link && (
+                    <>
+                      {' '}
+                      <Link href={item.link.href} className={linkClass}>{item.link.label}</Link>.
+                    </>
+                  )}
+                </p>
+              </details>
+            ))}
           </div>
         </div>
       </section>

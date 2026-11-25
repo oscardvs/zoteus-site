@@ -1,4 +1,4 @@
-import { appName, npmUrl, plans, repoUrl, selfHostedPlan } from './shared';
+import { appName, chatgptPluginUrl, npmPackage as npmPackageName, npmUrl, plans, repoUrl, selfHostedPlan, supportEmail } from './shared';
 
 /** The public origin. Every canonical, sitemap entry and JSON-LD url is built from it. */
 export const siteUrl = 'https://zoteus.com';
@@ -45,12 +45,80 @@ const author = {
   url: 'https://github.com/oscardvs',
 } as const;
 
+/**
+ * Pages about Zoteus elsewhere, each checked to load and to be about this project. `sameAs`
+ * tells Google's knowledge graph and AI answer engines that these profiles and zoteus.com
+ * are one thing, so what a directory or GitHub says about Zoteus is credited here. Only
+ * listing pages go in: a directory's home page is not "the same as" Zoteus.
+ */
+export const profiles = [
+  repoUrl,
+  npmUrl,
+  chatgptPluginUrl,
+  'https://glama.ai/mcp/servers/@oscardvs/zoteus',
+] as const;
+
+const organizationId = `${siteUrl}/#organization`;
+const websiteId = `${siteUrl}/#website`;
+
+/**
+ * The logo Google may show beside results. Google wants a raster image of at least
+ * 112 px, so this is the 180 px PNG, not the SVG favicon.
+ */
+const logo = { '@type': 'ImageObject', url: `${siteUrl}/apple-icon.png`, width: 180, height: 180 } as const;
+
 const publisher = {
   '@type': 'Organization',
+  '@id': organizationId,
   name: appName,
   url: `${siteUrl}/`,
-  logo: { '@type': 'ImageObject', url: `${siteUrl}/icon.svg` },
+  logo,
 } as const;
+
+/**
+ * WebSite for the home page. Its `name` is what Google uses as the site name above a
+ * result, where it shows "zoteus.com" today; `alternateName` covers how people write it.
+ */
+export function websiteLd() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': websiteId,
+    name: appName,
+    alternateName: ['Zoteus Zotero MCP server', 'zoteus.com'],
+    url: `${siteUrl}/`,
+    inLanguage: 'en',
+    publisher: { '@id': organizationId },
+  };
+}
+
+/** The Organization every page's publisher points at, with its profiles and a contact. */
+export function organizationLd() {
+  return {
+    '@context': 'https://schema.org',
+    ...publisher,
+    description: 'Zoteus makes an open-source MCP server that connects Zotero to Claude, ChatGPT and other AI assistants.',
+    email: supportEmail,
+    founder: author,
+    sameAs: [...profiles],
+  };
+}
+
+/** Home > Docs > page, so Google can show a breadcrumb trail instead of a bare URL. */
+export function breadcrumbLd(page: { title: string; path: string }) {
+  const docs = canonicalPath('/docs');
+  const here = canonicalPath(page.path);
+  const trail = [
+    { name: appName, url: `${siteUrl}/` },
+    { name: 'Docs', url: absoluteUrl(docs) },
+    ...(here === docs ? [] : [{ name: page.title, url: absoluteUrl(here) }]),
+  ];
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: trail.map((crumb, i) => ({ '@type': 'ListItem', position: i + 1, name: crumb.name, item: crumb.url })),
+  };
+}
 
 /** "€69" -> 69, "Free" -> 0. Prices live in lib/shared.ts and are never repeated here. */
 function priceNumber(price: string): number {
@@ -67,7 +135,9 @@ export function softwareApplicationLd(description: string) {
   return {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
+    '@id': `${siteUrl}/#software`,
     name: appName,
+    alternateName: ['Zoteus Zotero MCP server', npmPackageName],
     url: `${siteUrl}/`,
     description,
     applicationCategory: 'ReferenceApplication',
@@ -79,8 +149,9 @@ export function softwareApplicationLd(description: string) {
     downloadUrl: npmUrl,
     installUrl: absoluteUrl('/docs/connect-claude-to-zotero'),
     softwareHelp: { '@type': 'CreativeWork', url: absoluteUrl('/docs') },
-    sameAs: [repoUrl, npmUrl, 'https://registry.modelcontextprotocol.io'],
+    sameAs: [...profiles],
     author,
+    publisher: { '@id': organizationId },
     offers: [selfHostedPlan, ...plans].map((plan) => ({
       '@type': 'Offer',
       name: `${appName} ${plan.name}`,
@@ -209,7 +280,7 @@ export const hostedFrom =
  * text under the link. Written for a person deciding whether to click, in the voice of
  * the hero. Under 155 characters so Google does not cut it.
  */
-export const siteDescription = `Ask Claude or ChatGPT about your Zotero papers and get the passage back with its page number. Free and open source, or hosted from ${hostedFrom}.`;
+export const siteDescription = `Ask Claude or ChatGPT about your Zotero papers and get the passage back with its page number. It’s free and open source, or hosted from ${hostedFrom.replace('/month', ' a month')}.`;
 
 /**
  * Open Graph and X card tags for one page. Next merges metadata one key deep, so a page

@@ -12,7 +12,7 @@ import { getMDXComponents } from '@/components/mdx';
 import type { Metadata } from 'next';
 import { createRelativeLink } from 'fumadocs-ui/mdx';
 import { JsonLd } from '@/components/json-ld';
-import { canonicalPath, faqFromMarkdown, faqPageLd, techArticleLd } from '@/lib/seo';
+import { breadcrumbLd, canonicalPath, faqFromMarkdown, faqPageLd, techArticleLd } from '@/lib/seo';
 import { lastModified } from '@/lib/last-modified';
 import { gitConfig } from '@/lib/shared';
 
@@ -42,6 +42,7 @@ export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
           modified: lastModified(`content/docs/${page.path}`),
         })}
       />
+      <JsonLd data={breadcrumbLd({ title: page.data.title, path: page.url })} />
       {faq.length > 0 && <JsonLd data={faqPageLd(faq)} />}
       {sectionLabel && (
         <div className="mb-3 flex items-center gap-2">
