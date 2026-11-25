@@ -4,7 +4,7 @@ import { SiteFooter } from '@/components/site-footer';
 import { SubscribeButton, BookCallButton } from '@/components/subscribe-button';
 import { JsonLd } from '@/components/json-ld';
 import { OpenDetailsOnHash } from '@/components/open-details-on-hash';
-import { faqPageLd } from '@/lib/seo';
+import { faqPageLd, socialMetadata } from '@/lib/seo';
 import { plans, hostedLive, supportEmail, connectorUrl } from '@/lib/shared';
 
 export const metadata: Metadata = {
@@ -12,12 +12,14 @@ export const metadata: Metadata = {
   description:
     'Your Zotero library in claude.ai, the Claude mobile apps and ChatGPT, with nothing to install. Individual €69/year or €7/month with 14 days free, Lab €99/month for up to 10. The local install is free.',
   alternates: { canonical: '/pricing/' },
-  openGraph: {
+  ...socialMetadata({
     title: 'Zoteus pricing: your Zotero library in claude.ai and ChatGPT',
     description:
       'Hosted Zoteus, nothing to install. Individual €69/year or €7/month with 14 days free. Lab €99/month for up to 10 seats, with a free 30-day pilot. The local install is free.',
-    url: '/pricing/',
-  },
+    path: '/pricing/',
+    image: '/og/pricing/image.png',
+    imageAlt: 'Zoteus pricing: free on your computer, hosted plans for one researcher, a lab or a department.',
+  }),
 };
 
 function Check() {

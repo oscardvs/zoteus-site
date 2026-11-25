@@ -106,8 +106,9 @@ export default function Home() {
               </Link>
             </div>
             <p className="z-small mt-6 max-w-xl">
-              Free and open source if you run it on your own computer. Works with Claude Desktop,
-              Claude Code, ChatGPT, Cursor, VS Code, Zed, Codex and Gemini CLI.
+              Zoteus is a Zotero MCP server, free and open source if you run it on your own
+              computer. Works with Claude Desktop, Claude Code, ChatGPT, Cursor, VS Code, Zed, Codex
+              and Gemini CLI.
             </p>
           </div>
           <DemoVideo />

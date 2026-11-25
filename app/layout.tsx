@@ -4,9 +4,7 @@ import { IBM_Plex_Mono, IBM_Plex_Sans } from 'next/font/google';
 import StaticSearchDialog from '@/components/search-dialog';
 import { Analytics } from '@/components/analytics';
 import type { Metadata } from 'next';
-import { siteDescription, siteUrl } from '@/lib/seo';
-
-const siteTitle = 'Zoteus: find Zotero evidence in Claude and ChatGPT';
+import { siteDescription, siteTitle, siteUrl, socialMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -36,21 +34,15 @@ export const metadata: Metadata = {
   verification: {
     google: 'n3uN6M388ud5SIQrIYM5YZYezN9_LHSjymWDSnUvI5E',
   },
-  openGraph: {
-    type: 'website',
-    url: `${siteUrl}/`,
-    siteName: 'Zoteus',
-    title: siteTitle,
+  /* The home card. A share card reads title, then description, then image, so the title
+     says what Zoteus is and the image carries the hero line. */
+  ...socialMetadata({
+    title: 'Zoteus: a Zotero MCP server for Claude and ChatGPT',
     description: siteDescription,
-    locale: 'en_US',
-    images: [{ url: '/og/home/image.png', width: 1200, height: 630, alt: 'Zoteus: an MCP server for your Zotero library' }],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: siteTitle,
-    description: siteDescription,
-    images: ['/og/home/image.png'],
-  },
+    path: '/',
+    image: '/og/home/image.png',
+    imageAlt: 'Ask Claude or ChatGPT about the papers in your Zotero library. Zoteus, a Zotero MCP server.',
+  }),
   robots: { index: true, follow: true },
 };
 

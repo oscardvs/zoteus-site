@@ -106,6 +106,8 @@ export async function generateMetadata(props: PageProps<'/docs/[[...slug]]'>): P
     openGraph: {
       type: 'article',
       url: canonical,
+      siteName: 'Zoteus',
+      locale: 'en_US',
       title: page.data.title,
       description: page.data.description,
       images: [{ url: image, width: 1200, height: 630, alt: page.data.title }],

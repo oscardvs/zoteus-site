@@ -1,12 +1,16 @@
 import type { Metadata } from 'next';
+import { socialMetadata } from '@/lib/seo';
 import Link from 'next/link';
 import { LegalPage, Sec } from '@/components/legal-page';
 import { analyticsEnabled, contactEmail, operator } from '@/lib/shared';
 
+const description = 'What Zoteus stores, why, and your rights, for the open-source connector and the optional hosted tier.';
+
 export const metadata: Metadata = {
   title: 'Privacy Policy',
-  description: 'What Zoteus stores, why, and your rights, for the open-source connector and the optional hosted tier.',
+  description,
   alternates: { canonical: '/privacy/' },
+  ...socialMetadata({ title: 'Privacy Policy · Zoteus', description, path: '/privacy/', image: '/og/home/image.png' }),
 };
 
 export default function Privacy() {

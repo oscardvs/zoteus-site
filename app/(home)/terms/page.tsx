@@ -1,12 +1,16 @@
 import type { Metadata } from 'next';
+import { socialMetadata } from '@/lib/seo';
 import Link from 'next/link';
 import { LegalPage, Sec } from '@/components/legal-page';
 import { contactEmail, operator, repoUrl } from '@/lib/shared';
 
+const description = 'Terms for the open-source Zoteus connector (MIT) and the optional hosted subscription.';
+
 export const metadata: Metadata = {
   title: 'Terms of Service',
-  description: 'Terms for the open-source Zoteus connector (MIT) and the optional hosted subscription.',
+  description,
   alternates: { canonical: '/terms/' },
+  ...socialMetadata({ title: 'Terms of Service · Zoteus', description, path: '/terms/', image: '/og/home/image.png' }),
 };
 
 export default function Terms() {

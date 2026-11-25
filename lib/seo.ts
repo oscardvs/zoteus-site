@@ -193,6 +193,47 @@ export function techArticleLd(page: {
   };
 }
 
-/** The one meta description for the home page and the SoftwareApplication node. Under 160 characters. */
-export const siteDescription =
-  'Find evidence in your Zotero papers and notes with Claude or ChatGPT. Verify PDF passages, compare sources and cite. Free local install or hosted access.';
+/**
+ * The home page title, the blue link in a Google result. It leads with what people type
+ * ("zotero mcp" is the query this page must answer) and keeps the "· Zoteus" suffix every
+ * other page carries through the title template. Under 60 characters so Google shows it whole.
+ */
+export const siteTitle = 'Zotero MCP server for Claude and ChatGPT · Zoteus';
+
+/** "€7/month", read from the Individual plan so the snippet can never quote a stale price. */
+export const hostedFrom =
+  /€[\d.,]+\/month/.exec(plans.find((p) => p.id === 'individual')?.altPrice ?? '')?.[0] ?? '€7/month';
+
+/**
+ * The one meta description for the home page and the SoftwareApplication node: the grey
+ * text under the link. Written for a person deciding whether to click, in the voice of
+ * the hero. Under 155 characters so Google does not cut it.
+ */
+export const siteDescription = `Ask Claude or ChatGPT about your Zotero papers and get the passage back with its page number. Free and open source, or hosted from ${hostedFrom}.`;
+
+/**
+ * Open Graph and X card tags for one page. Next merges metadata one key deep, so a page
+ * that sets `openGraph` at all replaces the root's whole object, image included: that is
+ * how /pricing lost its share image. Every page with its own title goes through here.
+ */
+export function socialMetadata(page: { title: string; description: string; path: string; image: string; imageAlt?: string }) {
+  const url = canonicalPath(page.path);
+  const images = [{ url: page.image, width: 1200, height: 630, alt: page.imageAlt ?? page.title }];
+  return {
+    openGraph: {
+      type: 'website' as const,
+      url,
+      siteName: appName,
+      locale: 'en_US',
+      title: page.title,
+      description: page.description,
+      images,
+    },
+    twitter: {
+      card: 'summary_large_image' as const,
+      title: page.title,
+      description: page.description,
+      images: [page.image],
+    },
+  };
+}
