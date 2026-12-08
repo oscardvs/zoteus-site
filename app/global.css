@@ -441,6 +441,32 @@ body {
 }
 .z-video-expand:hover { color: var(--accent-text); }
 
+/* -- the hero roll: two recordings in one frame ------------------------------ */
+
+.z-roll-tabs { display: flex; gap: 0.25rem; }
+.z-roll-tab { white-space: nowrap; }
+.z-roll-tab {
+  padding: 0.2rem 0.6rem; border-radius: 999px; cursor: pointer;
+  font-size: 0.8125rem; line-height: 1.4;
+  color: var(--color-fd-muted-foreground);
+  border: 1px solid transparent;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+.z-roll-tab:hover { color: var(--color-fd-foreground); }
+.z-roll-tab[aria-selected='true'] {
+  color: var(--color-fd-foreground);
+  background: var(--color-fd-background);
+  border-color: var(--color-fd-border);
+}
+.z-roll-frame {
+  aspect-ratio: 1 / 1; display: flex; justify-content: center; align-items: center;
+  background: var(--color-fd-card);
+}
+.z-roll-video { display: block; max-height: 100%; max-width: 100%; width: auto; height: auto; object-fit: contain; }
+.z-roll-dots { display: inline-flex; gap: 0.35rem; align-items: center; }
+.z-roll-dot { width: 0.4rem; height: 0.4rem; border-radius: 999px; background: var(--color-fd-border); }
+.z-roll-dot.is-on { background: var(--accent-text); }
+
 /* -- the recording at native size --------------------------------------------- */
 
 .z-lightbox {
