@@ -1,6 +1,6 @@
 ---
 title: Citation Pipeline
-description: Import references by DOI/ISBN/arXiv/URL, resolve CSL styles, and render bibliographies with citeproc-js in any style.
+description: Import references by DOI or arXiv id (and by ISBN, PMID or URL with a translation-server), resolve CSL styles, and render bibliographies with citeproc-js in any style.
 ---
 
 The citation pipeline adds an account-free-where-possible import-and-cite workflow: four tools.
@@ -10,9 +10,9 @@ The citation pipeline adds an account-free-where-possible import-and-cite workfl
 Resolves bibliographic metadata and optionally saves it to your library.
 - `by_identifier` — a **DOI, ISBN, PMID, arXiv id, or ADS bibcode**.
 - `by_url` — scrape a web page (may return multiple choices to pick from).
-- `save_to_library: true` (optional `collection_key`) persists the resolved items (needs a cloud key); otherwise the metadata is returned without saving.
+- `save_to_library: true` (optional `collection_key`) persists the resolved items, into the running Zotero desktop app when it is available and otherwise through the cloud Web API (which needs a key); otherwise the metadata is returned without saving.
 
-Requires a reachable **Zotero translation-server**. If none is running, the tool returns setup instructions instead of failing:
+DOIs and arXiv ids resolve without any extra software, through OpenAlex (Crossref as fallback) and the arXiv API, and BibTeX, RIS and CSL-JSON imports need nothing extra either. An ISBN, PMID, ADS bibcode or `by_url` needs a reachable **Zotero translation-server**, which hosted Zoteus does not run. On a local install with none running, the tool says how to start one:
 
 ```bash
 docker run -d -p 1969:1969 zotero/translation-server

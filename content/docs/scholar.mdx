@@ -12,8 +12,9 @@ Provide a `doi` and an `action`:
 - `references` — works this paper cites.
 - `citations` — works that cite this paper (most-cited first).
 - `related` — similar works.
+- `notices`: retraction, correction and other update notices recorded against the paper, as Crossref and OpenAlex report them, each with its source and date. It never gives a verdict of its own.
 
-With `include_in_library` (default `true`), each result is flagged `inLibrary` by matching DOIs against your library, so you can immediately spot **citation gaps** — e.g. "papers this work cites that I haven't saved yet." `limit` caps results (default 20).
+Set `include_in_library: true` (it is off by default, because it scans the library) and each result is flagged `inLibrary` by matching DOIs against your library, so you can spot **citation gaps**, such as papers this work cites that are not in your library yet. `limit` caps results (default 20).
 
 ## Providers
 
@@ -25,5 +26,5 @@ Both are read-only external calls and degrade to a clear message on error.
 ### Example
 
 > "What does the LeCun *Deep Learning* review cite that I don't have?"
-> → `zotero_scholar { action: "references", doi: "10.1038/nature14539" }`
+> → `zotero_scholar { action: "references", doi: "10.1038/nature14539", include_in_library: true }`
 > returns the references, each tagged in-library or new.

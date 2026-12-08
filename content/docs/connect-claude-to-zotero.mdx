@@ -26,7 +26,7 @@ For the three routes that run Zoteus on your own computer (Claude Desktop, Claud
 3. Tick **"Allow other applications on this computer to communicate with Zotero"**.
 4. Leave Zotero running while you chat with Claude.
 
-With that switched on, Zoteus reads your library, your notes and the text of your PDFs straight from the app, and writes the things that have a desktop path (adding items by identifier, attaching files, highlighting PDFs, moving items to the trash and restoring them) without any cloud key. On Zotero 10 and newer the app asks once whether to allow writes; choose **Always Allow**. Metadata edits, tags, collections, group libraries, sync, and anything you do while Zotero is closed go through the Zotero Web API and need a key. See [Do you need a Zotero API key?](#do-you-need-a-zotero-api-key) below.
+With that switched on, Zoteus reads your library, your notes and the text of your PDFs straight from the app. On Zotero 10 and newer it also writes through the app without any cloud key, including new items, attached files, PDF highlights, metadata edits, tags, collections, the trash, and the group libraries the app holds. The app asks once whether to allow writes; choose **Always Allow**. On Zotero 9 and earlier the app only takes new items, attachments and highlights in your personal library. Sync, groups the app does not hold, edits on Zotero 9, and anything you do while Zotero is closed go through the Zotero Web API and need a key. See [Do you need a Zotero API key?](#do-you-need-a-zotero-api-key) below.
 
 import { PlatformDownloads } from '@/components/platform-downloads';
 
@@ -44,7 +44,7 @@ Captured 14 September 2026 in a desktop browser on Linux. These are release asse
 
 The Claude Desktop app installs the core connector from one file, with no terminal. Search by meaning needs an additional embedding setup; keyword lookup and PDF reading do not. The bundle carries its own copy of Zoteus and runs on the Node.js built into the Claude app, so you do not need Node.js or Python installed.
 
-1. **Download the extension.** Go to the [latest release](https://github.com/oscardvs/zoteus/releases/latest) and click the bundle for your system in the **Assets** list: **`zoteus-macos.mcpb`**, **`zoteus-windows.mcpb`** or **`zoteus-linux.mcpb`**. The v1.20.0 bundles are about 34 to 60 MB, depending on platform. Check that the download comes from the project's own release page.
+1. **Download the extension.** Go to the [latest release](https://github.com/oscardvs/zoteus/releases/latest) and click the bundle for your system in the **Assets** list: **`zoteus-macos.mcpb`**, **`zoteus-windows.mcpb`** or **`zoteus-linux.mcpb`**. The v1.26.2 bundles are about 34 to 60 MB, depending on platform. Check that the download comes from the project's own release page.
 2. **Install it.** Double-click the downloaded file. The Claude app opens, shows what Zoteus can do, and you click **Add**. If double-clicking does nothing (on Linux, or where the file type is not registered), open the Claude app, go to **Settings**, then **Extensions** under **Desktop app**, and drag the downloaded file onto the panel that says *Drag .MCPB or .DXT files here to install*.
 3. **Restart Claude properly.** Closing the window is not enough. Quit the whole app (**Cmd-Q** on macOS, **File, Exit** on Windows) and open it again.
 4. **Check it worked.** Start a new chat and ask: *Am I connected to my Zotero library?* Claude answers with a line that starts *Signed in as ...* or *No cloud API key configured, running in local-only read mode*, and says whether it can see the Zotero app on your computer. Either answer means Zoteus is installed.
@@ -170,10 +170,11 @@ Usually not. A key lets Zoteus reach your library through Zotero's servers inste
 | What you want to do | Key needed? |
 |---|---|
 | Search, read, and quote your own library, with Zotero running | No |
-| Add items by DOI, attach files, highlight PDFs, trash and restore, with Zotero running | No |
+| Add items by DOI, attach files, highlight PDFs, with Zotero running | No |
 | Read a group library the app already holds (Zotero 10 and newer) | No |
-| Edit metadata, tags or collections | Yes |
-| Sync, or change a group library | Yes |
+| Edit metadata, tags or collections, trash and restore, or change a group library the app holds, with Zotero 10 or newer running | No |
+| The same changes on Zotero 9 or earlier | Yes |
+| Sync, or change a group library the app does not hold | Yes |
 | Anything at all while Zotero is closed | Yes |
 | Use the hosted connector | Not a key you create: you sign in to Zotero instead |
 
@@ -215,7 +216,7 @@ For Claude Desktop, one file: download the Zoteus extension for macOS, Windows o
 
 ### Does Zoteus work with Zotero group libraries?
 
-Yes. Zoteus lists the group libraries your Zotero account belongs to, and you name the group in your request so Claude searches, quotes and tags there. With the Zotero desktop app running (Zotero 10 and newer), Zoteus reads a group the app already holds without an API key; changing a group library needs a Zotero API key with write access to that group, or the hosted connector, where your Zotero group role decides what you can do.
+Yes. Zoteus lists the group libraries your Zotero account belongs to, and you name the group in your request so Claude searches, quotes and tags there. With the Zotero desktop app running (Zotero 10 and newer), Zoteus reads and changes a group the app already holds without an API key, within the editing rights the group gives you. Changing any other group needs a Zotero API key with write access to that group, or the hosted connector, where your Zotero group role decides what you can do.
 
 ### Can Claude cite page numbers from my Zotero PDFs?
 
@@ -227,4 +228,4 @@ Zoteus and 54yyyu/zotero-mcp are both open-source MCP servers for Zotero. zotero
 
 ## Verification notes
 
-Instructions reviewed 14 September 2026 against Zoteus v1.20.0 and [Anthropic connector guidance](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp). Web setup uses the current browser interface, which has no fixed client version. Release assets were checked for macOS, Windows and Linux. End-to-end authenticated installation was not repeated on all platforms; menu labels and workspace permissions can vary.
+Instructions reviewed 14 September 2026 against Zoteus v1.20.0 and [Anthropic connector guidance](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp). Bundle sizes and what needs a key were checked again against v1.26.2 on 8 December 2026. Web setup uses the current browser interface, which has no fixed client version. Release assets were checked for macOS, Windows and Linux. End-to-end authenticated installation was not repeated on all platforms; menu labels and workspace permissions can vary.

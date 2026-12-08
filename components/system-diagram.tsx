@@ -54,7 +54,7 @@ export function SystemDiagram() {
         stdio, or HTTP with OAuth
       </Edge>
 
-      <Node title="Zoteus" sub="MCP server in TypeScript. Runs on your machine. research tools, namespaced zotero_*" core>
+      <Node title="Zoteus" sub="MCP server in TypeScript. Runs on your machine. 46 research tools, namespaced zotero_*" core>
         <ul>
           {FAMILIES.map(([family, tools]) => (
             <li key={family}>
@@ -77,11 +77,11 @@ export function SystemDiagram() {
       <div className="z-stack">
         <Node
           title="Zotero desktop app"
-          sub="Reads, plus adds by identifier, attachments, annotations and trash, with no cloud key, while the app is running."
+          sub="Reads and writes with no cloud key while the app is running. On Zotero 10 and newer that includes edits, tags, collections and the group libraries the app holds."
         />
         <Node
           title="zotero.org Web API"
-          sub="Sync, group libraries, metadata edits, tags and collections, and the fallback when the app is closed."
+          sub="Sync, group libraries the app does not hold, edits on Zotero 9 and earlier, and the fallback when the app is closed."
         />
         <Node
           title="OpenAlex and Crossref"

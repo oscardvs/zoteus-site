@@ -57,14 +57,14 @@ node dist/index.js --http --port 3939 --host 0.0.0.0
 Or with Docker (see [`Dockerfile`](https://github.com/oscardvs/zoteus/blob/main/Dockerfile)):
 
 ```bash
-docker build -t zoteus:0.9.0 .
+docker build -t zoteus:local .
 docker run -p 3939:3939 \
   -e ZOTERO_API_KEY=zzz \
   -e ZOTEUS_OAUTH_ENABLED=true \
   -e ZOTEUS_PUBLIC_URL=https://zoteus.example.com \
   -e ZOTEUS_OAUTH_PASSCODE="$(openssl rand -base64 24)" \
   -e ZOTEUS_READ_ONLY=true \
-  zoteus:0.9.0
+  zoteus:local
 ```
 
 ## Put it behind HTTPS
@@ -153,7 +153,9 @@ issued bearer token. No `ZOTERO_API_KEY` and no `ZOTEUS_OAUTH_PASSCODE` are need
   `ZOTEUS_OAUTH_TOKEN_SECRET`. Losing or rotating the secret invalidates the store (users
   simply re-authorize). The store file lives under `ZOTEUS_DATA_DIR` (git-ignored).
 - **Per-user index:** `zotero_index` builds a separate semantic index per user
-  (`search-index-<userID>.json`); tenants never share an index.
+  (`search-index-<userID>.sqlite` with the default SQLite backend on Node 22.13+, or
+  `.json` with the memory backend), and each further library that user indexes gets a
+  `-lib-` sibling file beside it; tenants never share an index.
 - **Single instance:** the file store is local; run one instance (no shared-replica state).
 - **Read-only recommended:** keep `ZOTEUS_READ_ONLY=true` so the connector requests
   read-only Zotero permissions.
@@ -162,7 +164,7 @@ issued bearer token. No `ZOTERO_API_KEY` and no `ZOTEUS_OAUTH_PASSCODE` are need
 
 - **The passcode is the trust boundary.** Use a high-entropy value and rotate it (restart with a new `ZOTEUS_OAUTH_PASSCODE`). `/consent` is rate-limited and locks a pending authorization after repeated wrong attempts.
 - **State persistence.** By default (`ZOTEUS_OAUTH_STORE=memory`) registered clients and tokens live in memory only — they do not survive a restart. Set `ZOTEUS_OAUTH_STORE=file` (with `ZOTEUS_OAUTH_TOKEN_SECRET`) to persist clients, tokens, and per-user Zotero keys across restarts, encrypted at rest under the data dir. Either way, state is local to one instance (no shared-replica store). Short-lived pending consents and auth codes always stay in memory; a mid-flow restart just re-prompts.
-- **Per-session transports.** Each MCP session gets its own Streamable HTTP transport (keyed by `Mcp-Session-Id`), sharing one Zotero context — so multiple/reconnecting claude.ai sessions are isolated and do not collide.
+- **Per-session transports.** Each MCP session gets its own Streamable HTTP transport (keyed by `Mcp-Session-Id`), so multiple or reconnecting claude.ai sessions are isolated and do not collide. In `passcode` mode the sessions share one Zotero context; in `zotero` mode each user's Zotero key gets its own context.
 - **Dynamic Client Registration.** Claude registers a fresh public client per connection; ChatGPT registers a confidential client with a client secret. Zoteus caps the in-memory client store (FIFO) and sweeps expired state.
 - **Token lifetime.** Refresh tokens are rotated on each use (the old one is invalidated in the same response); access tokens remain valid until their TTL even after rotation. Shorten `ZOTEUS_OAUTH_ACCESS_TTL` for tighter revocation, or use `/revoke`.
 - **Proxy must forward `Host`.** DNS-rebinding protection matches the `Host` header exactly; your TLS proxy/tunnel must forward the public host verbatim (add extras via `ZOTEUS_ALLOWED_HOSTS` if not).

@@ -29,9 +29,9 @@ The plans sell hosting, seats and support, not group-library functionality. Indi
 |---|---|---|
 | Who runs what | Each member installs Zoteus in their own Claude (Desktop, Code or Cursor) | Each member adds one connector in claude.ai or ChatGPT; nothing to install or update |
 | Where it works | On the computer where it is installed | Browser, Claude desktop and mobile apps, any device |
-| How the group is reached | Through each member's own Zotero API key with group permissions; on Zotero 10+, a group the desktop app holds is readable without a key | Each member signs in with their own Zotero account; Zoteus asks Zotero for access to the groups that account belongs to |
+| How the group is reached | Through each member's own Zotero API key with group permissions; on Zotero 10+, a group the desktop app holds is readable and writable without a key | Each member signs in with their own Zotero account; Zoteus asks Zotero for access to the groups that account belongs to |
 | Permissions | Whatever the key allows | Whatever Zotero's own group role allows for that member |
-| Semantic index | Built on each member's machine | One selected library index per authenticated user |
+| Semantic index | Built on each member's machine | One index per library for each authenticated user, searchable together |
 | Cost | €0 | €99 a month or €990 a year for up to ten people, with a free 30-day pilot |
 
 A local connector can read local files, but retrieved excerpts still go to the chosen AI service. Local embeddings do not make Claude or ChatGPT run locally. If institutional policy requires data to stay on its machines, assess the entire client, connector, embedding and Zotero data path. Hosted access suits teams that prefer a maintained server and whose data requirements permit it. Details on both are on the [pricing page](/pricing).
@@ -44,7 +44,7 @@ If you do not have one yet, create it at [zotero.org/groups](https://www.zotero.
 
 ### 2. Give each member access
 
-**Self-hosted.** Each member creates an API key at [zotero.org/settings/keys](https://www.zotero.org/settings/keys): tick **Allow library access**, and under the group permissions give the review group **Read/Write** (or set the default group permission to Read/Write). They then paste that key into their Zoteus install; the [Connect Claude to Zotero](/docs/connect-claude-to-zotero) page has the exact steps for each client. On Zotero 10 and newer, a group that the desktop app already holds can be read without any key while the app is running; writes to a group always need the key.
+**Self-hosted.** Each member creates an API key at [zotero.org/settings/keys](https://www.zotero.org/settings/keys): tick **Allow library access**, and under the group permissions give the review group **Read/Write** (or set the default group permission to Read/Write). They then paste that key into their Zoteus install; the [Connect Claude to Zotero](/docs/connect-claude-to-zotero) page has the exact steps for each client. On Zotero 10 and newer, a group that the desktop app already holds can be read and written without any key while the app is running, within the group's own editing settings; a group the app does not hold, or any group write on Zotero 9 and earlier, needs the key.
 
 **Hosted.** Before checkout, the billing owner arranges member access with support. Each member uses their assigned access, adds `https://mcp.zoteus.com/mcp` as a custom connector in claude.ai or installs Zoteus from ChatGPT's plugin directory, and approves Zoteus on zotero.org. No API key is created by hand.
 
@@ -58,7 +58,7 @@ First [check search readiness](/docs/search-readiness), including the selected l
 
 **Personal and group indexes side by side:** each library gets its own search index in the same data directory (per authenticated user when hosted), so indexing the group does not touch your personal index. Ask Claude to search both at once; each hit is labelled with the library it came from.
 
-Default indexing stops at 5,000 items. PDF bodies are opt-in and default to 40,000 characters per item; only available extracted text is included. Those limits do not prevent reading a later page directly from an accessible PDF. Check one [verified passage](/docs/first-research-task) before a large build.
+Hosted indexing stops at 10,000 items per library; a self-hosted install stops at 5,000 by default. PDF bodies are opt-in and default to 40,000 characters per item; only available extracted text is included. Those limits do not prevent reading a later page directly from an accessible PDF. Check one [verified passage](/docs/first-research-task) before a large build.
 
 ### 5. Work
 
@@ -82,7 +82,7 @@ Zoteus also ships MCP Prompts for common workflows, including a citation audit t
 
 For a review team the setup, not the software, is the part that costs an afternoon, so it is done with you. A pilot is:
 
-1. A [15-minute call](https://cal.com/oscardvs/zoteus-setup) with the maintainer, on which your group library is connected and the first index is started. Bring one known paper and one research question to check PDF availability and retrieve a verifiable passage. Agree on a task to evaluate during the pilot.
+1. A [15-minute call](https://cal.com/oscardvs/zoteus-setup) with us, on which your group library is connected and the first index is started. Bring one known paper and one research question to check PDF availability and retrieve a verifiable passage. Agree on a task to evaluate during the pilot.
 2. Thirty days of the Lab plan at no charge, for the whole team. No card.
 3. At the end, either the Lab plan (€99 a month, or €990 a year, invoices and purchase orders are available) or nothing happens.
 

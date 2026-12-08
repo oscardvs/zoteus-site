@@ -5,7 +5,7 @@ description: "Compare Zotero MCP servers and AI plugins: Zoteus, zotero-mcp, zot
 
 The best AI connector for Zotero depends on where you want to work. To use your whole Zotero library from Claude or ChatGPT, with PDF passages quoted alongside their page numbers so you can check them, we recommend Zoteus. If you would rather chat inside the Zotero window next to the PDF, pick an in-Zotero plugin such as Beaver, PapersGPT or llm-for-Zotero instead.
 
-This page is written by the Zoteus maintainer, so weigh the recommendation accordingly. Every other tool is described from its own documentation as it stood on 24 October 2026. Nothing here is a hands-on benchmark of the other tools.
+We make Zoteus and wrote this page, so weigh the recommendation accordingly. Every other tool is described from its own documentation as it stood on 24 October 2026. Nothing here is a hands-on benchmark of the other tools.
 
 ## Two kinds of Zotero AI tool
 
@@ -35,7 +35,7 @@ Choose an MCP server if you write and think in Claude or ChatGPT and want your l
 - **Careful writes.** It adds items by DOI or arXiv id, imports BibTeX, RIS and CSL-JSON, tags, files, edits and highlights items, and moves deletions to a reversible trash. On Zotero 10 the local install writes through the Zotero desktop app with no cloud API key, including group libraries the app holds.
 - **Built for teams.** Group libraries work within each member's Zotero role, with one search index per library and search across several at once; see [group libraries for review teams](/docs/group-libraries-for-review-teams).
 
-The limits, stated plainly: ChatGPT only connects to servers on the public internet, so in ChatGPT Zoteus reaches your library through your Zotero account online, and PDFs kept only on your own disk are out of its reach. The hosted connector searches by keyword, including PDF full text; search by meaning needs the local install or a self-hosted server with embeddings switched on.
+The limits, stated plainly: ChatGPT only connects to servers on the public internet, so in ChatGPT Zoteus reaches your library through your Zotero account online, and PDFs kept only on your own disk are out of its reach. The hosted connector searches titles, abstracts, notes and highlights by meaning and by keyword, up to 10,000 items per library, and PDF full text by keyword through Zotero's own full-text index. A full-text build also adds the first 40,000 characters of each item's PDF text (about 13 pages) to search by meaning, and that text is sent to OpenAI to be embedded.
 
 [Connect Claude](/docs/connect-claude-to-zotero) or [connect ChatGPT](/docs/connect-chatgpt-to-zotero) to start.
 
@@ -75,10 +75,10 @@ An in-Zotero plugin adds a chat panel to the Zotero window and calls a model you
 
 ### Does Zoteus work with Zotero 10?
 
-Yes. Since v1.23.0 the Zoteus local install writes to your personal library, and to the group libraries the app holds, through the Zotero 10 desktop app, with no cloud API key. On Zotero 7 to 9 it reads through the desktop app and sends writes to the Zotero web API, which needs a key.
+Yes. Since v1.23.0 the Zoteus local install writes to your personal library, and to the group libraries the app holds, through the Zotero 10 desktop app, with no cloud API key. On Zotero 7 to 9 it reads through the desktop app and adds new items, attachments and highlights to your personal library through it with no key; edits, the trash and group writes go to the Zotero web API, which needs a key.
 
 ## Verification notes
 
-Reviewed 24 October 2026 against Zoteus v1.23.0, each project's own README or product page linked above, and the Rice University library guide [AI Tools for Your Zotero Library](https://libguides.rice.edu/c.php?g=1001613&p=11583122) (updated 23 September 2026) for the in-Zotero plugins. Star counts, prices and availability change; check each project's current page before you decide.
+Reviewed 24 October 2026 against Zoteus v1.23.0, each project's own README or product page linked above, and the Rice University library guide [AI Tools for Your Zotero Library](https://libguides.rice.edu/c.php?g=1001613&p=11583122) (updated 23 September 2026) for the in-Zotero plugins. The Zoteus entries were checked again against v1.26.2 on 8 December 2026. Star counts, prices and availability change; check each project's current page before you decide.
 
 [Report an outdated entry](https://github.com/oscardvs/zoteus-site/issues).
