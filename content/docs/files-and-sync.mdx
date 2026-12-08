@@ -30,4 +30,4 @@ Upload, download, or inspect attachment files. File bytes go to/from **disk**, n
 - `download` — fetch an attachment's file to `save_path` (default under the Zoteus data dir); returns the path and byte count.
 - `info` — return an attachment item's metadata.
 
-> Uploads/downloads use the cloud Web API and count against your Zotero file-storage quota.
+> With Zotero 10 or newer running, uploads go through the desktop app's own upload endpoint and downloads read the app's copy of the file, with no cloud key, for your personal library and any group library the app holds. Otherwise they use the cloud Web API and count against your Zotero file-storage quota. The result's `target` (upload) or `readFrom` (download) says which side was used.

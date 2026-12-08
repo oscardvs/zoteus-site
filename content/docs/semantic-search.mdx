@@ -30,6 +30,7 @@ Use `zotero_search_items` for exact metadata/filter discovery without a Zoteus i
 |---|---|
 | `local` (default setting) | Requires a separate `@huggingface/transformers` install and reachable dependency path; embeddings run on the server hosting Zoteus |
 | `openai` / `gemini` | API key configured by the operator; indexed text and queries sent to that provider, potentially billed separately |
+| `ollama` | A running Ollama daemon at `ZOTEUS_OLLAMA_URL` (default `http://127.0.0.1:11434`); text goes to that daemon, not to a cloud provider |
 | `off` | Deliberate keyword-only ranking |
 
 The desktop bundle omits the local dependency. Follow the [supported installation path](/docs/search-readiness#set-up-search-by-meaning-locally), then inspect `embedderActive` and `embedderReason`. Configuration alone does not establish working vectors. Local embeddings do not keep a cloud AI conversation local.

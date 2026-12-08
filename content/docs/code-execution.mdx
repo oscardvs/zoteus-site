@@ -9,7 +9,7 @@ Zoteus implements the pattern from Anthropic's [Code execution with MCP](https:/
 
 ### 1. `search_tools` — progressive disclosure
 
-Rather than presenting all 24 tools up front, an agent can call `search_tools` (the only non-namespaced tool) to discover the right `zotero_*` tools for a task by keyword, at `names` or `descriptions` detail. This keeps the working context small.
+Rather than presenting all 47 tools up front (49 over HTTP), an agent can call `search_tools` (the only non-namespaced tool on a local install; over HTTP, `search` and `fetch` are non-namespaced too) to discover the right `zotero_*` tools for a task by keyword, at `names` or `descriptions` detail. This keeps the working context small.
 
 ### 2. Generated TypeScript wrappers (`/codex`)
 

@@ -20,7 +20,7 @@ One of three modes is selected based on the arguments:
 - `score` — BM25 score.
 - `max_passages` caps the number of passages returned (default 5, max 20).
 
-**`page_range` mode** (pass `page_range`, e.g. `"3-7"`): Returns the text for the specified page span (1-based, inclusive). Uses exact page text when `precise_pages` is available; otherwise approximates the character range proportionally.
+**`page_range` mode** (pass `page_range`, e.g. `"3-7"`): Returns the text for the specified page span (1-based, inclusive). It re-extracts the PDF by default so the span is exact. With `precise_pages: false`, or when the PDF cannot be read, it approximates the character range proportionally instead.
 
 **Document mode** (neither argument): Returns a truncated head of the document with a notice prompting use of `query` or `page_range` for targeted retrieval.
 
@@ -28,10 +28,10 @@ In all modes, `max_chars` caps total returned text (default 12000, max 100000). 
 
 ### Page locators
 
-By default, page numbers are **approximate** (`pageApprox`): a proportional estimate derived from the character offset divided by the total character count, clamped to 1-based page numbers. This requires only the Zotero cloud full-text index.
+Page numbers are **exact** whenever Zoteus parsed the PDF itself, as it does when Zotero has not indexed the attachment yet. Text from Zotero's full-text index gets **approximate** page numbers (`pageApprox`): a proportional estimate derived from the character offset divided by the total character count, clamped to 1-based page numbers.
 
-Pass `precise_pages: true` to re-extract the PDF for **exact** page numbers. This:
-1. Downloads the attachment bytes from the cloud API.
+Pass `precise_pages: true` to re-extract the PDF for **exact** page numbers (`page_range` mode does this by default). This:
+1. Reads the attachment file from the running Zotero desktop app, else from the local Zotero storage folder, else downloads it from Zotero cloud storage.
 2. Lazily imports the optional `pdfjs-dist` dependency (declared as an `optionalDependency`).
 3. Extracts per-page text and locates each passage.
 
@@ -115,7 +115,7 @@ The tool produces three reports:
 - `include_auto` — treat Zotero auto-applied tags as off-taxonomy too.
 - `library_type` / `library_id` — target a group library.
 
-Tags and items are enumerated via the cloud Web API with automatic pagination.
+Tags and items are enumerated with automatic pagination along the library route, so a running Zotero desktop app serves the whole audit with no cloud API key, and the cloud Web API serves it otherwise.
 
 ### Read-only mode
 
@@ -131,10 +131,10 @@ Tags and items are enumerated via the cloud Web API with automatic pagination.
 
 | Format | Route | BBT options | Availability |
 |---|---|---|---|
-| `biblatex` | Zotero cloud Web API (stock translator) | Not available | Always (cloud) |
+| `biblatex` | Zotero's stock translator, run by the desktop app when it serves the library (no key), otherwise by the cloud Web API | Not available | Always |
 | `better-biblatex` | Local desktop Better BibTeX plugin | Your configured BBT options apply | Desktop-local only |
 
-**`biblatex`** uses Zotero's stock cloud translator. BBT-specific features (citation-key generation rules, sentence-case handling, `biblatexExtendedNameFormat`, unicode→LaTeX transliteration, and any BBT export options you have configured) are **not** available.
+**`biblatex`** uses Zotero's stock translator. BBT-specific features (citation-key generation rules, sentence-case handling, `biblatexExtendedNameFormat`, unicode→LaTeX transliteration, and any BBT export options you have configured) are **not** available.
 
 **`better-biblatex`** uses the Better BibTeX plugin running in your desktop Zotero instance at `http://127.0.0.1:23119/better-bibtex`. It requires:
 - Desktop Zotero running locally.
@@ -162,7 +162,7 @@ Lists collections with key, name, parent collection key, and item count. Optiona
 
 ## Read-only mode summary
 
-Under `ZOTEUS_READ_ONLY=true`, the following tools remain available:
+Under `ZOTEUS_READ_ONLY=true`, every tool that only reads stays available, plus `zotero_index`: 25 tools on a local install, and 27 over HTTP, where `search` and `fetch` are added. The tools on this page are among them:
 
 | Tool | Purpose |
 |---|---|

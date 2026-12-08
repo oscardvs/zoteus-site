@@ -111,7 +111,7 @@ Zoteus is MIT-licensed and free to self-host with every feature, but ChatGPT onl
 
 ### Does Zoteus work with Zotero group libraries in ChatGPT?
 
-Yes. Zoteus lets ChatGPT use the group libraries your Zotero account belongs to, within what your Zotero group role allows: ask ChatGPT which groups it can see, then name the group in your request. Each library, personal or group, can have its own search index, and ChatGPT can search several of them at once. The hosted connector currently searches by keyword, including PDF full text; search by meaning needs a server with embeddings switched on, such as a self-hosted remote; see [group libraries for review teams](/docs/group-libraries-for-review-teams).
+Yes. Zoteus lets ChatGPT use the group libraries your Zotero account belongs to, within what your Zotero group role allows: ask ChatGPT which groups it can see, then name the group in your request. Each library, personal or group, can have its own search index, and ChatGPT can search several of them at once. The hosted connector searches titles, abstracts, notes and highlights by meaning and by keyword, up to 10,000 items per library, and PDF full text by keyword through Zotero's own full-text index. Ask for a full-text build and search by meaning also covers the first 40,000 characters of each item's PDF text (about 13 pages); that text is sent to OpenAI to be embedded, and on a large library a daily embedding allowance can leave some passages searchable only by keyword for a few days. See [group libraries for review teams](/docs/group-libraries-for-review-teams).
 
 ### Can ChatGPT cite page numbers from my Zotero PDFs?
 

@@ -3,7 +3,7 @@ title: Zoteus architecture and source map
 description: "Internal layers and source map for Zoteus: transport, MCP server, tool registry, routing, clients, and feature modules."
 ---
 
-Zoteus is a single TypeScript (Node 20+, ESM) package with clean internal layers.
+Zoteus is a single TypeScript (Node 20.19+, ESM) package with clean internal layers.
 
 ```mermaid
 flowchart TD
@@ -11,13 +11,13 @@ flowchart TD
     S["MCP Server — Tools · Resources · Prompts"]
     R["Tool Registry — single source of truth<br/>name · zod schema · annotations · handler"]
     Router{"LibraryRouter — startup capability probe"}
-    Local["LocalApiClient<br/>read-only"]
+    Local["Desktop app: LocalApiClient (reads)<br/>LocalWriteClient (Zotero 10+) · ConnectorWriteClient (Zotero 9)"]
     Web["WebApiClient — Zotero cloud (Web API v3)<br/>RateLimitedFetcher: concurrency + Backoff/Retry-After"]
     F["Feature modules<br/>SchemaService · citation · search · scholar"]
 
     T --> S --> R --> Router
-    Router -->|"reads · local up"| Local
-    Router -->|"reads fallback · all writes"| Web
+    Router -->|"reads and writes · app up"| Local
+    Router -->|"fallback · app down, group not held, sync"| Web
 
     R -. registers .-> MCP["MCP tool registration"]
     R -. generates .-> Codex["codex/*.ts wrappers (code execution)"]
@@ -34,13 +34,13 @@ flowchart TD
 | `src/index.ts` | CLI entry: parse flags/env, build server, pick transport |
 | `src/server.ts` | `buildServer()` — wires clients, router, features, registers everything |
 | `src/config.ts` | env → typed, zod-validated `ZoteusConfig` |
-| `src/api/` | `http.ts` (rate-limited fetch), `web-client.ts` (cloud v3), `local-client.ts`, `attachments.ts`, `errors.ts` |
-| `src/router/` | `capabilities.ts` (probe), `library-router.ts` (local-vs-cloud reads) |
+| `src/api/` | `http.ts` (rate-limited fetch), `web-client.ts` (cloud v3), `local-client.ts`, `local-writes.ts` (Zotero 10+ desktop writes), `connector-writes.ts` (Zotero 9 desktop saves), `attachments.ts`, `errors.ts` |
+| `src/router/` | `capabilities.ts` (probe), `library-router.ts` (local-vs-cloud reads); `src/tools/library-writer.ts` picks the API a write goes to |
 | `src/schema/` | `schema-service.ts` (cache), `validate.ts` (pre-write validation) |
 | `src/registry/` | `ToolDefinition`/`ToolContext` + `registerAllTools` adapter |
-| `src/tools/` | one file per tool (24 total) |
+| `src/tools/` | one file per tool, plus shared helpers (47 tools, and `search` and `fetch` over HTTP) |
 | `src/resources/` | `zotero://` resources |
-| `src/prompts/` | 7 workflow prompts |
+| `src/prompts/` | 8 workflow prompts |
 | `src/features/citation` | translation-server client, CSL style resolver, citeproc engine |
 | `src/features/search` | tokenizer, BM25, vector store, embeddings, chunker, index manager |
 | `src/features/scholar` | OpenAlex + Crossref clients, scholar graph |
@@ -57,14 +57,14 @@ sequenceDiagram
     participant M as Model / Client
     participant S as MCP Server
     participant R as Registry handler
-    participant LR as LibraryRouter
+    participant LR as LibraryRouter (reads) / library writer (writes)
     participant Z as Zotero
     M->>S: tool call (e.g. zotero_search_items)
     S->>R: dispatch by name · zod-validated args
     R->>LR: read or write?
-    alt read & local API up
-        LR->>Z: LocalApiClient → local API
-    else read fallback · or write
+    alt desktop app up and holds the library
+        LR->>Z: local API (reads, and writes on Zotero 10+) or connector (Zotero 9 saves)
+    else app down, group not held, or sync
         LR->>Z: WebApiClient → cloud (Web API v3)
     end
     Z-->>R: items / result

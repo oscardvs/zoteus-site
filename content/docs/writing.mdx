@@ -3,7 +3,7 @@ title: Add, edit, tag and delete Zotero items from Claude
 description: Write, update, trash, and delete library items safely, with optimistic concurrency, patch-not-put semantics, and double-gated permanent deletion.
 ---
 
-Zoteus writes go through the cloud Web API v3 (the desktop local API is read-only), and require a `ZOTERO_API_KEY` with write access. The hard parts — optimistic concurrency, idempotency, batching, and partial-failure handling — are done for you inside the client.
+Zoteus writes go to the running Zotero desktop app first, for your personal library and for every group library the app holds. On Zotero 10 and newer that is the app's local API, which asks you once to allow writes; on Zotero 9 and earlier, whose local API is read-only, the desktop connector protocol takes new items in your personal library. Neither path needs a cloud key. The cloud Web API v3 is the fallback when the app is not running, for a group the app does not hold, and for edits on Zotero 9, and it needs a `ZOTERO_API_KEY` with write access. The hard parts (optimistic concurrency, idempotency, batching and partial-failure handling) are done for you inside the client.
 
 ## Tools
 
