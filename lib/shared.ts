@@ -220,5 +220,9 @@ export const analyticsEnabled =
  * here rather than in the client component because a server component cannot read a
  * plain export out of a 'use client' module (Next hands it a client reference).
  */
+/** Alt text and caption source for the ChatGPT phone recording on the home page. */
+export const CHATGPT_DEMO_DESCRIPTION =
+  'The ChatGPT app on an iPhone with the Zoteus plugin: asked for Yann LeCun\'s latest paper, it adds the paper and its PDF to a Zotero collection, highlights and comments on the PDF, and explains the paper with page numbers.';
+
 export const DEMO_VIDEO_DESCRIPTION =
   'Claude in the browser answers a question about the Zotero library through Zoteus: it lists the seven JEPA papers, quotes the I-JEPA passage with its page, and gives APA references.';

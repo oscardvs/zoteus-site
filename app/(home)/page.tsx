@@ -1,13 +1,14 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { CopyCommand } from '@/components/copy-command';
+import { ChatGptPhoneDemo } from '@/components/chatgpt-phone-demo';
 import { DemoVideo } from '@/components/demo-video';
 import { JsonLd } from '@/components/json-ld';
 import { SiteFooter } from '@/components/site-footer';
 import { ConnectionOptions } from '@/components/connection-options';
 import { demoVideoLd, faqPageLd, hostedFrom, organizationLd, siteDescription, softwareApplicationLd, websiteLd } from '@/lib/seo';
 import { DEMO_VIDEO_DESCRIPTION } from '@/lib/shared';
-import { planById, plans, repoUrl, selfHostedPlan, supportEmail } from '@/lib/shared';
+import { chatgptPluginUrl, planById, plans, repoUrl, selfHostedPlan, supportEmail } from '@/lib/shared';
 
 /* Title and description are inherited from the root layout; the home page only pins its canonical. */
 export const metadata: Metadata = {
@@ -174,6 +175,41 @@ export default function Home() {
               Ishaan Jajodia, PhD Candidate, Department of Political Science, Yale University
             </figcaption>
           </figure>
+        </div>
+      </section>
+
+      {/* ChatGPT on a phone */}
+      <section id="chatgpt" className="z-section scroll-mt-20 border-t border-fd-border">
+        <div className="z-container grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-14">
+          <div className="max-w-xl">
+            <h2 className="z-h2">In ChatGPT, on your phone</h2>
+            <p className="z-body mt-4">
+              This is the ChatGPT app on an iPhone, with Zoteus installed from ChatGPT&rsquo;s
+              plugin directory. Asked for Yann LeCun&rsquo;s latest paper, it found it, saved it
+              with its PDF to the Reading list collection in Zotero, and highlighted the passages
+              worth a closer look, with a comment on each. The explanation that follows points to the pages it
+              comes from.
+            </p>
+            <p className="z-small mt-4">
+              Recorded on 8 December 2026 against a real library. The tool calls are sped up.
+            </p>
+            <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
+              <a
+                href={chatgptPluginUrl}
+                className="z-btn z-btn-primary"
+                target="_blank"
+                rel="noreferrer"
+                data-umami-event="chatgpt-plugin-click"
+                data-umami-event-source="home-demo"
+              >
+                Open Zoteus in ChatGPT <ArrowIcon />
+              </a>
+              <Link href="/docs/connect-chatgpt-to-zotero" className={linkClass}>
+                How to connect ChatGPT
+              </Link>
+            </div>
+          </div>
+          <ChatGptPhoneDemo />
         </div>
       </section>
 
