@@ -283,9 +283,12 @@ export default function Home() {
           <div>
             <ul className="border-t border-fd-border">
               {[selfHostedPlan, ...plans].map((plan) => (
-                <li key={plan.id} className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-6 gap-y-1 border-b border-fd-border py-3.5 sm:grid-cols-[8rem_9rem_minmax(0,1fr)] sm:items-baseline">
+                <li key={plan.id} className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-6 gap-y-1 border-b border-fd-border py-3.5 sm:grid-cols-[8rem_13rem_minmax(0,1fr)] sm:items-baseline">
                   <h3 className="z-h3">{plan.name}</h3>
-                  <p className="text-right font-semibold text-fd-foreground sm:text-left">{plan.price}{plan.period}</p>
+                  <p className="text-right font-semibold text-fd-foreground sm:text-left">
+                    {plan.price}{plan.period}
+                    {plan.id === 'individual' && plan.altPrice && <> {plan.altPrice}</>}
+                  </p>
                   <p className="z-small col-span-2 sm:col-span-1">{plan.blurb}</p>
                 </li>
               ))}
