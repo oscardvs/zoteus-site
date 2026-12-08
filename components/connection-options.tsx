@@ -9,7 +9,7 @@ export function ConnectionOptions() {
       <div className="z-panel flex flex-col gap-3 bg-fd-background p-6">
         <p className="z-label">Hosted</p>
         <h3 className="z-h2 text-[1.375rem]">Nothing to install</h3>
-        <p className="z-body">For claude.ai, the Claude phone apps and ChatGPT. I keep the server running.</p>
+        <p className="z-body">For claude.ai, the Claude phone apps and ChatGPT. We keep the server running.</p>
         <p className="font-medium text-fd-foreground">
           <span className="z-mark">14 days free</span>, then €7 a month or €69 a year.
         </p>
@@ -18,7 +18,7 @@ export function ConnectionOptions() {
           <Link className="z-btn z-btn-secondary" href="/docs/connect-chatgpt-to-zotero">Connect ChatGPT</Link>
         </div>
         <p className="z-small">
-          Your Claude or ChatGPT plan has to allow connectors.{' '}
+          Your Claude or ChatGPT plan has to let you add it.{' '}
           <Link
             className={linkClass}
             href="/pricing#plans"
