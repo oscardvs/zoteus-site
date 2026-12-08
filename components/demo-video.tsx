@@ -1,13 +1,53 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { DEMO_VIDEO_DESCRIPTION } from '@/lib/shared';
+import { CHATGPT_DEMO_DESCRIPTION, DEMO_VIDEO_DESCRIPTION } from '@/lib/shared';
 
-const SOURCES = [
-  { src: '/demo/claude-ai.webm', type: 'video/webm' },
-  { src: '/demo/claude-ai.mp4', type: 'video/mp4' },
+interface Slide {
+  id: string;
+  tab: string;
+  note: string;
+  sources: { src: string; type: string }[];
+  poster: string;
+  width: number;
+  height: number;
+  description: string;
+}
+
+/**
+ * The two hero recordings, both real sessions with nothing staged.
+ *
+ * - claude.ai in the browser with the hosted connector, 6 September 2026. Four minutes cut to
+ *   half a minute (the tool calls run as a time-lapse). Raw takes live in zoteus-gtm/demo.
+ * - The ChatGPT iPhone app with the Zoteus plugin from the directory, 8 December 2026. Four
+ *   minutes cut to fifty seconds. Account screens and chat history were cut and the
+ *   developer name on the listing painted out; the raw take is not kept anywhere public.
+ */
+const SLIDES: Slide[] = [
+  {
+    id: 'claude',
+    tab: 'claude.ai',
+    note: 'Zoteus hosted connector, sped up',
+    sources: [
+      { src: '/demo/claude-ai.webm', type: 'video/webm' },
+      { src: '/demo/claude-ai.mp4', type: 'video/mp4' },
+    ],
+    poster: '/demo/claude-ai-poster.jpg',
+    width: 900,
+    height: 768,
+    description: DEMO_VIDEO_DESCRIPTION,
+  },
+  {
+    id: 'chatgpt',
+    tab: 'ChatGPT on iPhone',
+    note: 'Zoteus plugin, sped up',
+    sources: [{ src: '/demo/chatgpt-phone.mp4', type: 'video/mp4' }],
+    poster: '/demo/chatgpt-phone-poster.jpg',
+    width: 720,
+    height: 1456,
+    description: CHATGPT_DEMO_DESCRIPTION,
+  },
 ];
-
 
 function ExpandIcon() {
   return (
@@ -17,54 +57,67 @@ function ExpandIcon() {
   );
 }
 
+function reducedMotion() {
+  return typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
 /**
- * The hero recording: claude.ai in the browser with the hosted Zoteus connector,
- * asked about the maintainer's own Zotero library, captured on 6 September 2026.
- * Nothing staged; four minutes cut to half a minute (the tool calls run as a
- * time-lapse). The raw takes are kept with the marketing assets (zoteus-gtm/demo).
- *
- * Plays muted, inline, on a loop. Beside the headline it renders at roughly half
- * its native width, where the answer reads as shape rather than prose, so the
- * caption row opens the same recording full size in a dialog. Under
- * prefers-reduced-motion it stays on the poster frame (the question and the first
- * half of the answer) and the controls are there for anyone who wants to play it.
+ * Plays the recordings in turn, muted and inline: when one ends the next starts, and after the
+ * last it goes back to the first. Picking a tab stops the rotation and loops that recording.
+ * Both share one frame sized to the claude.ai recording; the phone recording sits in the middle
+ * of it at full height. Under prefers-reduced-motion nothing plays by itself and nothing
+ * rotates: the poster shows, with controls. "Full size" opens the current recording in a dialog.
  */
 export function DemoVideo() {
   const ref = useRef<HTMLVideoElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const [index, setIndex] = useState(0);
+  const [picked, setPicked] = useState(false);
   const [open, setOpen] = useState(false);
+  const slide = SLIDES[index];
 
+  /* Start (or hold) the current recording whenever the slide changes. */
   useEffect(() => {
     const video = ref.current;
     if (!video) return;
+    if (reducedMotion()) {
+      video.pause();
+      return;
+    }
+    video.play().catch(() => {
+      /* autoplay refused: the poster stays, which is fine */
+    });
+  }, [index]);
+
+  useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
     const apply = () => {
-      if (mq.matches) {
-        video.pause();
-        video.removeAttribute('autoplay');
-        video.controls = true;
-      } else {
-        video.play().catch(() => {
-          /* autoplay refused: the poster stays, which is fine */
-        });
-      }
+      const video = ref.current;
+      if (!video) return;
+      if (mq.matches) video.pause();
+      else video.play().catch(() => {});
     };
-    apply();
     mq.addEventListener('change', apply);
     return () => mq.removeEventListener('change', apply);
   }, []);
 
-  /* The dialog's own close event: the close button, Esc and the backdrop all
-     land here. Bound natively, since `close` does not bubble. */
+  const onEnded = useCallback(() => {
+    if (picked || open) return;
+    setIndex((i) => (i + 1) % SLIDES.length);
+  }, [picked, open]);
+
+  const pick = useCallback((i: number) => {
+    setPicked(true);
+    setIndex(i);
+  }, []);
+
+  /* The dialog's own close event: the close button, Esc and the backdrop all land here. */
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
     const onClose = () => {
       setOpen(false);
-      const video = ref.current;
-      if (video && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        video.play().catch(() => {});
-      }
+      if (!reducedMotion()) ref.current?.play().catch(() => {});
     };
     dialog.addEventListener('close', onClose);
     return () => dialog.removeEventListener('close', onClose);
@@ -76,32 +129,61 @@ export function DemoVideo() {
     ref.current?.pause();
   }, []);
 
+  const loop = picked || reducedMotion();
+
   return (
     <>
       <figure id="research-example" tabIndex={-1} className="z-video z-panel scroll-mt-24">
-        <div className="z-chat-bar">
-          <span className="z-label normal-case tracking-normal">claude.ai</span>
-          <span className="z-label normal-case tracking-normal">Zoteus, hosted connector</span>
+        <div className="z-chat-bar items-center !py-2">
+          <div className="z-roll-tabs" role="tablist" aria-label="Recordings">
+            {SLIDES.map((s, i) => (
+              <button
+                key={s.id}
+                type="button"
+                role="tab"
+                aria-selected={i === index}
+                aria-controls="z-roll-panel"
+                className="z-roll-tab"
+                onClick={() => pick(i)}
+                data-umami-event="hero-demo-tab"
+                data-umami-event-tab={s.id}
+              >
+                {s.tab}
+              </button>
+            ))}
+          </div>
         </div>
-        <video
-          ref={ref}
-          className="z-video-el"
-          autoPlay
-          controls
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          poster="/demo/claude-ai-poster.jpg"
-          width={900}
-          height={768}
-          aria-label={DEMO_VIDEO_DESCRIPTION}
-        >
-          {SOURCES.map((s) => (
-            <source key={s.src} src={s.src} type={s.type} />
-          ))}
-        </video>
-        <figcaption className="z-chat-cap z-video-cap justify-end">
+        <div id="z-roll-panel" role="tabpanel" className="z-roll-frame">
+          <video
+            key={slide.id}
+            ref={ref}
+            className="z-roll-video"
+            autoPlay={!reducedMotion()}
+            controls
+            muted
+            loop={loop}
+            playsInline
+            preload="metadata"
+            poster={slide.poster}
+            width={slide.width}
+            height={slide.height}
+            aria-label={slide.description}
+            onEnded={onEnded}
+          >
+            {slide.sources.map((s) => (
+              <source key={s.src} src={s.src} type={s.type} />
+            ))}
+          </video>
+        </div>
+        <figcaption className="z-chat-cap z-video-cap">
+          <span className="inline-flex items-center gap-3">
+            <span className="z-roll-dots" aria-hidden>
+              {SLIDES.map((s, i) => (
+                <span key={s.id} className={i === index ? 'z-roll-dot is-on' : 'z-roll-dot'} />
+              ))}
+            </span>
+            <span>{slide.note}</span>
+          </span>
           <button type="button" className="z-video-expand" onClick={openFull}>
             <ExpandIcon />
             Full size
@@ -120,7 +202,7 @@ export function DemoVideo() {
       >
         <div className="z-lightbox-inner z-panel">
           <div className="z-chat-bar">
-            <span className="z-label normal-case tracking-normal">claude.ai</span>
+            <span className="z-label normal-case tracking-normal">{slide.tab}</span>
             <button type="button" className="z-lightbox-close" onClick={() => dialogRef.current?.close()}>
               Close
             </button>
@@ -128,18 +210,19 @@ export function DemoVideo() {
           {/* Mounted only while open, so the page loads one video, not two. */}
           {open && (
             <video
+              key={slide.id}
               className="z-video-el"
               autoPlay
               muted
               loop
               playsInline
               controls
-              poster="/demo/claude-ai-poster.jpg"
-              width={900}
-              height={768}
-              aria-label={DEMO_VIDEO_DESCRIPTION}
+              poster={slide.poster}
+              width={slide.width}
+              height={slide.height}
+              aria-label={slide.description}
             >
-              {SOURCES.map((s) => (
+              {slide.sources.map((s) => (
                 <source key={s.src} src={s.src} type={s.type} />
               ))}
             </video>
