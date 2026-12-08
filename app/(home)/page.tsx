@@ -59,7 +59,7 @@ const ASKS = [
 const FEATURES = [
   { verb: 'Find', body: 'A paper, a note, a highlight, or the exact passage with its page.' },
   { verb: 'Cite', body: 'Bibliographies from your own records, in any CSL style.' },
-  { verb: 'Add', body: 'Give it a DOI, arXiv id, ISBN, PMID or URL and it files the item.' },
+  { verb: 'Add', body: 'Give it a DOI or arXiv id and it files the item. With a translation-server, a local install also takes ISBN, PMID and URLs.' },
   { verb: 'Edit', body: 'Preview a metadata change before it is applied. Trash can be restored, other edits have no undo.' },
   { verb: 'Follow', body: 'See what a paper cites and what cites it.' },
   { verb: 'Check', body: 'Paste a draft. It lists the citations missing from your library and the quotations that are not in the paper.' },
@@ -70,7 +70,7 @@ const FEATURES = [
 const LIMITS = [
   'What it retrieves goes to the AI you use, local install included.',
   'Hosted can’t see PDFs stored only on your computer or in WebDAV.',
-  'Hosted search by meaning covers titles, abstracts, notes and highlights. To build it, that text is sent to OpenAI.',
+  'Hosted search by meaning covers titles, abstracts, notes and highlights, and PDF text if you ask for a full-text build. To build it, that text is sent to OpenAI.',
   'The model can misread a paper. Open the page.',
 ];
 
@@ -88,7 +88,7 @@ const QUESTIONS: { q: string; a: string; link?: { label: string; href: string } 
   },
   {
     q: 'Is Zoteus free?',
-    a: `Yes, if you run it on your own computer. You get every feature and you don’t need an account. It works in Claude Desktop, Claude Code, Cursor and other MCP apps. If you’d rather not install anything, or you want it in claude.ai or ChatGPT, I host it for ${individual ? `${individual.price} a year or ` : ''}${hostedFrom.replace('/month', ' a month')}. The first 14 days are free.`,
+    a: `Yes, if you run it on your own computer. You get every feature and you don’t need an account. It works in Claude Desktop, Claude Code, Cursor and other MCP apps. If you’d rather not install anything, or you want it in claude.ai or ChatGPT, we host it for ${individual ? `${individual.price} a year or ` : ''}${hostedFrom.replace('/month', ' a month')}. The first 14 days are free.`,
     link: { label: 'See the plans', href: '/pricing' },
   },
   {
@@ -103,7 +103,7 @@ const QUESTIONS: { q: string; a: string; link?: { label: string; href: string } 
   },
   {
     q: 'Can it change my library?',
-    a: 'Only when you ask it to. It shows you a metadata change before applying it, and deleting only moves items to Zotero’s trash, so you can get them back. Other edits can’t be undone.',
+    a: 'Only when you ask it to. It can show you a metadata change before applying it, and deleting an item only moves it to Zotero’s trash, so you can get it back. Other edits can’t be undone, and neither can deleting a collection or a tag.',
   },
 ];
 
@@ -274,7 +274,7 @@ export default function Home() {
       <section className="z-section border-t border-fd-border">
         <div className="z-container z-split">
           <div>
-            <h2 className="z-h2">Free on your computer. Paid if I host it.</h2>
+            <h2 className="z-h2">Free on your computer. Paid if we host it.</h2>
             <p className="z-small mt-3">
               The free install has every feature and always will. Hosted pays for the server and
               support.
@@ -347,10 +347,10 @@ export default function Home() {
           <h2 className="z-h2">Who makes this</h2>
           <div>
             <p className="z-lead max-w-2xl">
-              One person. I&rsquo;m Oscar Devos, I build Zoteus and run the hosted server. The code
-              is open source, and when you write to{' '}
-              <a href={`mailto:${supportEmail}`} className={linkClass}>{supportEmail}</a>, I&rsquo;m
-              the one who answers.
+              We build Zoteus and run the hosted server ourselves. The code is open source, so you
+              can read what it does with your library, and when you write to{' '}
+              <a href={`mailto:${supportEmail}`} className={linkClass}>{supportEmail}</a>, you hear
+              back from someone who works on it.
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <Link href="#connect" className="z-btn z-btn-primary">Connect my library <ArrowIcon /></Link>

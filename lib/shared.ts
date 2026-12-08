@@ -157,7 +157,7 @@ export const plans: Plan[] = [
     features: [
       'Everything in Individual, for 10 people',
       'Shared billing for your research team',
-      'A 15-minute setup call with the maintainer',
+      'A 15-minute setup call with us',
       'Priority email support',
       'Invoicing and purchase orders',
     ],

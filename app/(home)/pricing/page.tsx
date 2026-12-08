@@ -46,7 +46,7 @@ const FAQ: { q: string; a: string; link?: { label: string; href: string } }[] = 
   },
   {
     q: 'Are embeddings and all my PDFs included?',
-    a: 'Hosted searches titles, abstracts, your notes and your highlights by meaning as well as by keyword, and PDF full text by keyword. To search by meaning, that text (not the PDF body) is sent to OpenAI to be turned into embeddings; the privacy policy has the details. The free local install can do the same on your own machine. PDF access also depends on Zotero file availability: local-only and WebDAV file bytes cannot be fetched by the hosted connector.',
+    a: 'Hosted searches titles, abstracts, your notes and your highlights by meaning as well as by keyword, and PDF full text by keyword. To search by meaning, that text is sent to OpenAI to be turned into embeddings. If you ask for a full-text build, the first 40,000 characters of each paper’s PDF text (about 13 pages) go into the same index and are sent to OpenAI too. The privacy policy has the details. The free local install can do the same on your own machine. PDF access also depends on Zotero file availability: local-only and WebDAV file bytes cannot be fetched by the hosted connector.',
     link: { label: 'Check search readiness', href: '/docs/search-readiness' },
   },
   {
@@ -64,7 +64,7 @@ const FAQ: { q: string; a: string; link?: { label: string; href: string } }[] = 
   },
   {
     q: 'Can we try it before we pay?',
-    a: 'Yes. Individual starts with 14 days free, and you can cancel anytime from the Polar customer portal. Labs get a free 30-day pilot and I run the setup with you on a call. If it doesn’t fit your workflow, nothing happens at the end of the 30 days.',
+    a: 'Yes. Individual starts with 14 days free, and you can cancel anytime from the Polar customer portal. Labs get a free 30-day pilot, and we do the setup with you on a call. If it doesn’t fit your workflow, nothing happens at the end of the 30 days.',
   },
   {
     q: 'Is my data safe?',
@@ -76,7 +76,7 @@ const FAQ: { q: string; a: string; link?: { label: string; href: string } }[] = 
   },
   {
     q: 'Can you invoice us, or take a purchase order?',
-    a: 'Yes, on the Lab and Department plans. Annual billing suits grant funding better, and the annual price is two months cheaper than paying monthly. Email me and I’ll send an invoice.',
+    a: 'Yes, on the Lab and Department plans. Annual billing suits grant funding better, and the annual price is two months cheaper than paying monthly. Email us and we’ll send an invoice.',
   },
   {
     q: 'How does billing work?',
@@ -86,7 +86,7 @@ const FAQ: { q: string; a: string; link?: { label: string; href: string } }[] = 
 
 const STEPS = [
   ['1', 'Subscribe', 'Check out through Polar. Your license key arrives by email.'],
-  ['2', 'Connect', 'Add mcp.zoteus.com/mcp as a connector in claude.ai or as a plugin in ChatGPT, and sign in to your own Zotero.'],
+  ['2', 'Connect', 'In claude.ai, add mcp.zoteus.com/mcp as a connector. In ChatGPT, install Zoteus from the plugin directory. Then sign in to your own Zotero.'],
   ['3', 'Check one passage', 'Ask for a paper you know well and compare the quote it returns with the PDF page.'],
 ];
 
@@ -158,7 +158,7 @@ export default function PricingPage() {
                     <SubscribeButton
                       plan={plan}
                       full
-                      label={plan.cta === 'contact' ? 'Talk to me' : plan.trial ? 'Start 14-day free trial' : 'Subscribe'}
+                      label={plan.cta === 'contact' ? 'Talk to us' : plan.trial ? 'Start 14-day free trial' : 'Subscribe'}
                     />
                   )}
                 </div>
@@ -166,8 +166,8 @@ export default function PricingPage() {
             ))}
           </div>
           <p className="z-body mt-6 text-[0.9375rem]">
-            Works when your PDFs sync to Zotero storage and your Claude or ChatGPT plan allows custom
-            connectors.{' '}
+            Works when your PDFs sync to Zotero storage and you can add a custom connector in Claude
+            or install plugins in ChatGPT.{' '}
             <a href="#before-you-pay" className="text-[color:var(--accent-text)] underline underline-offset-[3px]">
               See the full requirements
             </a>
@@ -207,7 +207,7 @@ export default function PricingPage() {
               <ul className="z-body grid list-disc gap-x-10 gap-y-3 pb-5 pl-5 text-[0.9375rem] md:grid-cols-2">
                 <li><strong>Your AI account:</strong> Zoteus does not include a Claude or ChatGPT subscription. In Claude, confirm you can add custom connectors. In ChatGPT, check that you can install Zoteus from the plugin directory; OpenAI ties plugin availability to your plan, workspace and region, and workspace administrators may restrict it.</li>
                 <li><strong>Your files:</strong> hosted access uses Zotero online. Metadata sync is not file sync. Files only on your disk or in WebDAV are not available as hosted PDF bytes.</li>
-                <li><strong>Your search coverage:</strong> hosted searches titles, abstracts, notes and highlights by meaning and by keyword, up to 5,000 items per library, and PDF full text by keyword. Search by meaning sends that text to OpenAI to be indexed. PDF body text is not part of the meaning index on hosted. Ask support to confirm the caps for your library before relying on them.</li>
+                <li><strong>Your search coverage:</strong> hosted searches titles, abstracts, notes and highlights by meaning and by keyword, up to 10,000 items per library, and PDF full text by keyword through Zotero&apos;s own full-text index. Ask for a full-text build and search by meaning also covers the first 40,000 characters of each item&apos;s PDF text (about 13 pages). Search by meaning sends that text to OpenAI to be indexed, within a daily allowance, so on a large library some passages can take a few days to become searchable by meaning. Ask support to confirm the caps for your library before relying on them.</li>
                 <li><strong>Your libraries and data:</strong> ordinary calls can use permitted groups, and each library you use, personal or group, can have its own search index, searchable one at a time or together. Hosting is currently in the US. Retrieved text goes to your AI service; check your institution&apos;s requirements.</li>
               </ul>
               <div className="flex flex-wrap gap-5 pb-6">
@@ -249,7 +249,7 @@ export default function PricingPage() {
             <h2 className="z-h2">Try it with your group library for 30 days.</h2>
             <p className="z-body mt-4 max-w-2xl">
               If your team screens references together in a Zotero group library, the setup is the part
-              that costs you an afternoon. So I do it with you on a 15-minute call. Then you have 30
+              that costs you an afternoon. So we do it with you on a 15-minute call. Then you have 30
               days to see if it&rsquo;s worth keeping. No card needed, and nothing happens if you stop.{' '}
               <Link href="/docs/group-libraries-for-review-teams" className="text-[color:var(--accent-text)] underline underline-offset-[3px]">
                 How a review team sets up a shared library
@@ -259,7 +259,7 @@ export default function PricingPage() {
           </div>
           <div className="flex flex-wrap gap-3 lg:justify-end">
             <BookCallButton />
-            <a href={`mailto:${supportEmail}`} className="z-btn z-btn-secondary">Email me instead</a>
+            <a href={`mailto:${supportEmail}`} className="z-btn z-btn-secondary">Email us instead</a>
           </div>
         </div>
       </section>

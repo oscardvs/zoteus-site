@@ -17,7 +17,7 @@ export default function Privacy() {
   return (
     <LegalPage
       title="Privacy Policy"
-      updated="10 November 2026"
+      updated="8 December 2026"
       intro={
         <>
           Zoteus, operated by {operator}, is an open-source connector between your Zotero library
@@ -107,7 +107,7 @@ export default function Privacy() {
         <ul>
           <li><strong>Your Zotero API key / login</strong>, used solely to access <em>your</em> library on your behalf. It is <strong>encrypted at rest (AES-256-GCM)</strong> and transmitted over TLS.</li>
           <li><strong>Your account email and subscription status</strong>, to provision and maintain access (managed via Polar; see Payments).</li>
-          <li><strong>Search indexes and caches</strong>, which can contain metadata, notes, extracted passages and embeddings derived from the library you ask to index. These are stored on the connector host and scoped per authenticated user. Retrieved content is returned to your chosen AI service. To make search by meaning work, the titles, abstracts, creators, tags, notes and annotation text of the items being indexed, and the text of your search queries, are sent to OpenAI&rsquo;s embeddings API, which returns the numeric vectors we store. The body text of your PDFs is not sent for this.</li>
+          <li><strong>Search indexes and caches</strong>, which can contain metadata, notes, extracted passages and embeddings derived from the library you ask to index. These are stored on the connector host and scoped per authenticated user. Retrieved content is returned to your chosen AI service. To make search by meaning work, the titles, abstracts, creators, tags, notes and annotation text of the items being indexed, and the text of your search queries, are sent to OpenAI&rsquo;s embeddings API, which returns the numeric vectors we store. If you ask for a full-text build, the first 40,000 characters of each item&rsquo;s extracted PDF text (about 13 pages) are sent the same way; without one, the body text of your PDFs is not sent.</li>
           <li><strong>Operational logs</strong> with secrets redacted, kept for reliability and abuse prevention and deleted within 30 days.</li>
         </ul>
         <p>

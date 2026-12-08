@@ -17,7 +17,7 @@ export default function Terms() {
   return (
     <LegalPage
       title="Terms of Service"
-      updated="1 June 2026"
+      updated="8 December 2026"
       intro={
         <>
           These terms cover the Zoteus website and the optional hosted subscription operated by{' '}
@@ -35,7 +35,7 @@ export default function Terms() {
 
       <Sec h="The hosted subscription">
         <ul>
-          <li>The hosted connector is a subscription. Current plans are <strong>Individual</strong> (€69/year or €7/month), <strong>Lab</strong>, up to 10 seats (€99/month or €990/year) and <strong>Department</strong>, up to 50 seats (€299/month or €2,990/year). You choose monthly or annual billing at checkout, through Polar (the merchant of record).</li>
+          <li>The hosted connector is a subscription. Current plans are <strong>Individual</strong> (€69/year or €7/month), <strong>Lab</strong>, up to 10 seats (€99/month or €990/year) and <strong>Department</strong>, up to 50 seats (€299/month or €2,990/year). You choose monthly or annual billing at checkout, through Polar (the merchant of record). Department is arranged with us directly and invoiced.</li>
           <li>Seat limits are a contractual term of the plan you buy, not a technical restriction: we ask you to buy the plan that matches your group rather than enforcing headcount in software.</li>
           <li>You may <strong>cancel anytime</strong> from the Polar customer portal; access continues until the end of your paid period.</li>
           <li>Refunds follow Polar’s policy and your statutory rights; a fee is otherwise non-refundable after the period it covers begins.</li>
