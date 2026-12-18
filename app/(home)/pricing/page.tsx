@@ -55,7 +55,7 @@ const FAQ: { q: string; a: string; link?: { label: string; href: string } }[] = 
   },
   {
     q: 'Does it work with ChatGPT?',
-    a: 'Yes, on the hosted plans. Zoteus is listed in ChatGPT\'s plugin directory: click Plugins in ChatGPT, search for Zoteus, install it and sign in with your Zotero account. There is no Developer mode to turn on. OpenAI says whether a plugin can be installed depends on your ChatGPT plan, workspace and region, and workspace administrators can turn plugins off. ChatGPT only connects to remote servers, so the free local install does not apply to it; a self-hosted server can be added as a custom MCP server on ChatGPT Business, Enterprise and Edu.',
+    a: 'Yes, on the hosted plans. Zoteus is listed in ChatGPT\'s plugin directory: click Plugins in ChatGPT, search for Zoteus, install it, paste your licence key and sign in with your Zotero account. There is no Developer mode to turn on. OpenAI says whether a plugin can be installed depends on your ChatGPT plan, workspace and region, and workspace administrators can turn plugins off. ChatGPT only connects to remote servers, so the free local install does not apply to it; a self-hosted server can be added as a custom MCP server on ChatGPT Business, Enterprise and Edu.',
     link: { label: 'Step by step: Connect ChatGPT to Zotero', href: '/docs/connect-chatgpt-to-zotero' },
   },
   {

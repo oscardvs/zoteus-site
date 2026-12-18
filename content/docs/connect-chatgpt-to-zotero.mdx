@@ -3,13 +3,13 @@ title: Connect ChatGPT to Zotero
 description: "Connect ChatGPT to Zotero: install Zoteus from ChatGPT's plugin directory and sign in with your Zotero account, or add your own remote. Then verify your first passage."
 ---
 
-Zoteus is an open-source MCP server that gives ChatGPT access to your Zotero library. Once it is connected you can ask ChatGPT to find the paper you saved three years ago, read a page range from its PDF, build a bibliography in the style your journal wants, or tag the items you are screening. References come from your library, but you still need to verify each passage and the conclusions drawn from it.
+Zoteus is an open-source MCP server that gives ChatGPT access to your Zotero library. Once it is connected you can ask ChatGPT to find the paper you saved three years ago, read a page range from its PDF, build a bibliography in the style your journal wants, check a draft's citations and quotations against your library, or screen references with your review team. References come from your library, but you still need to verify each passage and the conclusions drawn from it.
 
 ChatGPT connects to MCP servers over HTTPS only, from OpenAI's cloud. It cannot start the local `npx @oscardvs/zoteus` server that Claude Desktop, Claude Code and Cursor use, and it cannot reach the Zotero app on your computer. That leaves two routes, and both reach your library through your Zotero account online.
 
 | Route | What to do | Cost |
 |---|---|---|
-| The hosted connector, listed in ChatGPT's plugin directory | [Install the plugin, start the trial, sign in](#add-zoteus-to-chatgpt) | [14 days free, then from €7/month](/pricing#plans) |
+| The hosted connector, listed in ChatGPT's plugin directory | [Start the trial, install the plugin, sign in](#add-zoteus-to-chatgpt) | [14 days free, then from €7/month](/pricing#plans) |
 | Your own server | [Run the OAuth remote on a public HTTPS host](/docs/remote-oauth), then [add it as a custom MCP server](#your-own-server) | Free software; your own hosting costs |
 
 ## Before you start
@@ -26,10 +26,10 @@ Check [hosted requirements and limits](/pricing#before-you-pay): client access, 
 
 <PricingCta source="connect-chatgpt" />
 
-1. **Subscribe, or start later.** You can start the 14-day free trial on the [pricing page](/pricing#plans) now, or from the Zoteus sign-in page in step 4. Checkout is handled by Polar and the subscription key arrives by email. Self-hosters skip this step.
+1. **Get a licence key.** Start the 14-day free trial on the [pricing page](/pricing#plans). Checkout is handled by Polar and the licence key arrives by email. Self-hosters skip this step.
 2. **Find Zoteus.** Open the [Zoteus plugin page in ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6adcac3c4d8c81918b04f04ec0640974), or click **Plugins** in ChatGPT's left sidebar and search for **Zoteus**.
 3. **Install it.** Click **Install plugin**, then **Connect Zoteus**.
-4. **Sign in.** A new window opens the Zoteus page **Connect ChatGPT to your Zotero library**. If you have no key yet, click **Start your free trial**: checkout opens in a new tab, and you paste the key from Polar's email back into this page, which stays open for an hour. With a key, paste it under **Already subscribed?**. The page then goes to zotero.org, where you sign in and approve the permissions Zoteus asks for; untick write access there if you want a read-only connection. The popup returns to ChatGPT.
+4. **Sign in.** A new window opens the Zoteus page **Connect ChatGPT to your Zotero library**. Paste your key under **Sign in with your licence key** and click **Continue to Zotero sign-in**. No key yet? Click **Open zoteus.com**, start the trial there, and paste the key from Polar's email back into this window, which stays valid for an hour. The page then goes to zotero.org, where you sign in and approve the permissions Zoteus asks for; untick write access there if you want a read-only connection. The popup returns to ChatGPT.
 5. **Use it.** ChatGPT uses Zoteus when your request is about your library. To call it directly, type **@Zoteus** in the composer, or click **+** and pick **Zoteus**. Start with *Am I connected to my Zotero library?*
 
 If you added Zoteus by hand before it was listed, install the listed plugin as above; you can then remove the hand-added one so ChatGPT does not offer two.
@@ -55,6 +55,7 @@ A self-hosted Zoteus is not in the plugin directory, so you add it to ChatGPT as
 3. *Format a bibliography of the five most relevant papers in APA style.*
 4. *Give me the outline of the PDF attached to that paper, with page numbers, then read me pages 4 to 6.*
 5. *Tag the three most recent of those with `to-read`.*
+6. *Check the citations and quotations in the draft I paste next against my Zotero library.*
 
 The second question can use search by meaning to locate candidates, followed by passage retrieval. The first request can start a background index build. Semantic ranking needs active embeddings; PDF-body indexing is opt-in and may cover only part of a library. Check [search readiness](/docs/search-readiness) first. Direct keyword lookup works without that index.
 
@@ -99,11 +100,11 @@ Yes, through Zoteus, for PDFs stored in Zotero's cloud storage. Zoteus reaches y
 
 ### Is Zoteus only for editing my library, or can it read my PDFs?
 
-Zoteus reads first. In ChatGPT it searches your Zotero library by keyword or, where embeddings are active, by meaning, returns passages from your PDFs with page numbers, finds your own notes and PDF annotations, and can compare papers in a cited evidence table. It can also add items by DOI or arXiv id, tag and file items and edit records, but only if you leave write access ticked when you approve Zoteus on zotero.org.
+Zoteus reads first. In ChatGPT it searches your Zotero library by keyword or, where embeddings are active, by meaning, returns passages from your PDFs with page numbers, finds your own notes and PDF annotations, and can compare papers in a cited evidence table. Paste a draft and it checks that every citation is in your library and that each direct quotation really appears in the cited paper. Review teams can screen references together, with decisions stored as Zotero tags and the numbers for a PRISMA flow diagram. It can also add items by DOI or arXiv id, tag and file items, save extraction tables, link related papers and edit records, but only if you leave write access ticked when you approve Zoteus on zotero.org.
 
 ### Do I need to install anything?
 
-Nothing on your computer. Zoteus is a plugin in ChatGPT's plugin directory: you install it under **Plugins** in ChatGPT, sign in with your Zotero account, and there is nothing to download or update. You need a Zotero library synced to zotero.org, and OpenAI says plugin availability depends on your ChatGPT plan, workspace and region.
+Nothing on your computer. Zoteus is a plugin in ChatGPT's plugin directory: you install it under **Plugins** in ChatGPT, paste your licence key, sign in with your Zotero account, and there is nothing to download or update. You need a Zotero library synced to zotero.org, and OpenAI says plugin availability depends on your ChatGPT plan, workspace and region.
 
 ### Is there a free version of Zoteus for ChatGPT?
 
@@ -119,4 +120,4 @@ Yes. When ChatGPT asks Zoteus for a passage, Zoteus returns the text from the PD
 
 ## Verification notes
 
-Plugin directory install checked end to end on 5 November 2026, the day Zoteus was published there, on a ChatGPT Plus account in the web app: **Install plugin**, **Connect Zoteus**, the Zoteus key page, Zotero approval, then a library search that quoted a PDF passage with its page. Wording on plan and workspace limits follows OpenAI's [Plugins in ChatGPT](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt) article. Self-hosted steps follow OpenAI's [Connecting custom MCP servers in ChatGPT](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt) as read on 5 November 2026; they were not repeated end to end. Web setup uses the current browser interface, which has no fixed client version. Release assets were checked for macOS, Windows and Linux. End-to-end authenticated installation was not repeated on all platforms; menu labels and workspace permissions can vary.
+The Zoteus sign-in page steps were checked against the live page on 18 December 2026. Plugin directory install checked end to end on 5 November 2026, the day Zoteus was published there, on a ChatGPT Plus account in the web app: **Install plugin**, **Connect Zoteus**, the Zoteus key page, Zotero approval, then a library search that quoted a PDF passage with its page. Wording on plan and workspace limits follows OpenAI's [Plugins in ChatGPT](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt) article. Self-hosted steps follow OpenAI's [Connecting custom MCP servers in ChatGPT](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt) as read on 5 November 2026; they were not repeated end to end. Web setup uses the current browser interface, which has no fixed client version. Release assets were checked for macOS, Windows and Linux. End-to-end authenticated installation was not repeated on all platforms; menu labels and workspace permissions can vary.
