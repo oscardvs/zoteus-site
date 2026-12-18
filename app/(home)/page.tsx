@@ -61,9 +61,9 @@ const FEATURES = [
   { verb: 'Cite', body: 'Bibliographies from your own records, in any CSL style.' },
   { verb: 'Add', body: 'Give it a DOI or arXiv id and it files the item. With a translation-server, a local install also takes ISBN, PMID and URLs.' },
   { verb: 'Edit', body: 'Preview a metadata change before it is applied. Trash can be restored, other edits have no undo.' },
-  { verb: 'Follow', body: 'See what a paper cites and what cites it.' },
+  { verb: 'Follow', body: 'See what a paper cites and what cites it, and link related papers in your library.' },
   { verb: 'Check', body: 'Paste a draft. It lists the citations missing from your library and the quotations that are not in the paper.' },
-  { verb: 'Screen', body: 'Review teams record include and exclude decisions as Zotero tags and get the PRISMA numbers.' },
+  { verb: 'Screen', body: 'Review teams record include and exclude decisions as Zotero tags, get the PRISMA numbers and save extraction tables.' },
   { verb: 'Stay local', body: 'The free install reads the Zotero app and the PDFs on your machine.' },
 ];
 
